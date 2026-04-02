@@ -1,20 +1,28 @@
 package com.example.ipinfoapp;
 
+import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.view.Window;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.FileProvider;
 
 import com.google.android.material.button.MaterialButton;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -43,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
     
     // 其他控件
     private MaterialButton btnRefresh;
+    private MaterialButton btnDonate;
     private ProgressBar progressBar;
     
     private IPInfoService ipInfoService;
@@ -72,6 +81,9 @@ public class MainActivity extends AppCompatActivity {
         // 设置刷新按钮点击事件
         btnRefresh.setOnClickListener(v -> refreshAllInfo());
         
+        // 设置打赏按钮点击事件
+        btnDonate.setOnClickListener(v -> showDonateDialog());
+        
         // 首次加载信息
         refreshAllInfo();
     }
@@ -99,6 +111,7 @@ public class MainActivity extends AppCompatActivity {
         
         // 其他控件
         btnRefresh = findViewById(R.id.btnRefresh);
+        btnDonate = findViewById(R.id.btnDonate);
         progressBar = findViewById(R.id.progressBar);
     }
 
@@ -133,6 +146,50 @@ public class MainActivity extends AppCompatActivity {
         ClipData clip = ClipData.newPlainText(label, text);
         clipboardManager.setPrimaryClip(clip);
         Toast.makeText(this, "已复制: " + text, Toast.LENGTH_SHORT).show();
+    }
+
+    private void showDonateDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_donate);
+        
+        ImageView ivQrCode = dialog.findViewById(R.id.ivQrCode);
+        
+        // 长按保存图片
+        ivQrCode.setOnLongClickListener(v -> {
+            saveQrCodeToGallery();
+            return true;
+        });
+        
+        dialog.show();
+    }
+
+    private void saveQrCodeToGallery() {
+        try {
+            // 从资源获取收款码图片
+            Drawable drawable = getResources().getDrawable(R.drawable.wechat_pay);
+            Bitmap bitmap = Bitmap.createBitmap(
+                drawable.getIntrinsicWidth(),
+                drawable.getIntrinsicHeight(),
+                Bitmap.Config.ARGB_8888
+            );
+            
+            android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+            drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
+            drawable.draw(canvas);
+            
+            // 保存到Pictures目录
+            File picturesDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+            File imageFile = new File(picturesDir, "wechat_pay_qrcode.png");
+            
+            FileOutputStream fos = new FileOutputStream(imageFile);
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            fos.close();
+            
+            Toast.makeText(this, "收款码已保存到: " + imageFile.getAbsolutePath(), Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "保存失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void refreshAllInfo() {

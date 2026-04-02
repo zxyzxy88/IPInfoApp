@@ -121,6 +121,14 @@ gradlew.bat assembleDebug
 - Material Design风格的刷新按钮
 - 清晰的信息层级布局
 
+## ☕ 打赏开发者
+
+如果这个项目对你有帮助，欢迎打赏支持开发者继续维护。
+
+**微信扫码打赏：**
+
+![微信收款码](app/src/main/res/drawable/wechat_pay.jpg)
+
 ## 开源协议
 
 本项目采用 [MIT License](LICENSE) 开源协议。
@@ -142,6 +150,10 @@ copies or substantial portions of the Software.
 ```
 
 ## 版本历史
+
+### v1.1.0
+- 添加打赏功能
+- 优化界面交互体验
 
 ### v1.0.0
 - 初始版本

@@ -599,6 +599,25 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+            <!-- 打赏按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDonate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:text="☕ 打赏开发者"
+                android:textSize="14sp"
+                android:textColor="#FF9800"
+                app:cornerRadius="12dp"
+                app:strokeColor="#FF9800"
+                app:strokeWidth="1dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:icon="@android:drawable/ic_menu_send"
+                app:iconTint="#FF9800"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
